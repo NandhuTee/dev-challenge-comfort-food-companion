@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* dark mode still uses the same names, just swapped values -
+   easier than juggling two tailwind color scales */
+html.dark {
+  --cream: #241a12;
+  --creamDeep: #1b130d;
+  --card: #2e2116;
+  --ink: #f3e6d2;
+  --inkSoft: #c9b292;
+  --line: #4a3524;
+}
+
+body
+ {
+  background: theme("colors.cream");
+  color: theme("colors.ink");
+  font-family: theme("fontFamily.body");
+}
+
+h1,
+h2,
+h3 
+{
+  font-family: theme("fontFamily.display");
+}
+
+/* keyboard users get a visible ring, mouse users don't have to look at it */
+:focus-visible {
+  outline: 2px solid theme("colors.coral");
+  outline-offset: 2px;
+}
+
+/* used on the hero's floating food icons, respects reduced motion at the component level */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
